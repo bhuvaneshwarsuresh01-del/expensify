@@ -11,6 +11,9 @@ import {
 
 export const EXPENSES_STORAGE_KEY = 'expensify_expenses_v1';
 export const BUDGET_STORAGE_KEY = 'expensify_monthly_budget_v1';
+export const THEME_STORAGE_KEY = 'expensify_theme_v1';
+
+export type ThemePreference = 'light' | 'dark';
 
 const MAX_MONETARY_VALUE = 1_000_000;
 const DECIMAL_PATTERN = /^\d+(\.\d{1,2})?$/;
@@ -106,6 +109,24 @@ export function saveMonthlyBudget(budget: number): void {
     window.localStorage.setItem(BUDGET_STORAGE_KEY, JSON.stringify(budget));
   } catch {
     // Gracefully ignore storage quota or privacy-mode errors.
+  }
+}
+
+export function loadThemePreference(): ThemePreference {
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark'
+      ? 'dark'
+      : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+export function saveThemePreference(theme: ThemePreference): void {
+  try {
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Keep the in-memory theme if browser storage is unavailable.
   }
 }
 

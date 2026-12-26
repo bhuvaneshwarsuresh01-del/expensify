@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -13,6 +15,11 @@
     color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    background-color: #020617;
+    color: #f1f5f9;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -32,4 +39,12 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.category-chart-segment {
+  stroke: var(--category-color);
+}
+
+.dark .category-chart-segment {
+  stroke: var(--category-dark-color);
 }

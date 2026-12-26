@@ -37,6 +37,7 @@ export type BudgetStatus = 'on_track' | 'warning' | 'exceeded';
 
 export interface CategoryMeta {
   color: string;
+  darkColor: string;
   dotClass: string;
   textClass: string;
   softBgClass: string;
@@ -46,38 +47,43 @@ export interface CategoryMeta {
 export const CATEGORY_META: Record<ExpenseCategory, CategoryMeta> = {
   Food: {
     color: '#4f46e5',
-    dotClass: 'bg-indigo-600',
-    textClass: 'text-indigo-700',
-    softBgClass: 'bg-indigo-50',
-    barClass: 'bg-indigo-600',
+    darkColor: '#818cf8',
+    dotClass: 'bg-indigo-600 dark:bg-indigo-400',
+    textClass: 'text-indigo-700 dark:text-indigo-300',
+    softBgClass: 'bg-indigo-50 dark:bg-indigo-950/60',
+    barClass: 'bg-indigo-600 dark:bg-indigo-400',
   },
   Travel: {
     color: '#2563eb',
-    dotClass: 'bg-blue-600',
-    textClass: 'text-blue-700',
-    softBgClass: 'bg-blue-50',
-    barClass: 'bg-blue-600',
+    darkColor: '#60a5fa',
+    dotClass: 'bg-blue-600 dark:bg-blue-400',
+    textClass: 'text-blue-700 dark:text-blue-300',
+    softBgClass: 'bg-blue-50 dark:bg-blue-950/60',
+    barClass: 'bg-blue-600 dark:bg-blue-400',
   },
   Shopping: {
     color: '#7c3aed',
-    dotClass: 'bg-violet-600',
-    textClass: 'text-violet-700',
-    softBgClass: 'bg-violet-50',
-    barClass: 'bg-violet-600',
+    darkColor: '#a78bfa',
+    dotClass: 'bg-violet-600 dark:bg-violet-400',
+    textClass: 'text-violet-700 dark:text-violet-300',
+    softBgClass: 'bg-violet-50 dark:bg-violet-950/60',
+    barClass: 'bg-violet-600 dark:bg-violet-400',
   },
   Education: {
     color: '#0284c7',
-    dotClass: 'bg-sky-600',
-    textClass: 'text-sky-700',
-    softBgClass: 'bg-sky-50',
-    barClass: 'bg-sky-600',
+    darkColor: '#38bdf8',
+    dotClass: 'bg-sky-600 dark:bg-sky-400',
+    textClass: 'text-sky-700 dark:text-sky-300',
+    softBgClass: 'bg-sky-50 dark:bg-sky-950/60',
+    barClass: 'bg-sky-600 dark:bg-sky-400',
   },
   Other: {
     color: '#64748b',
-    dotClass: 'bg-slate-500',
-    textClass: 'text-slate-700',
-    softBgClass: 'bg-slate-100',
-    barClass: 'bg-slate-500',
+    darkColor: '#94a3b8',
+    dotClass: 'bg-slate-500 dark:bg-slate-400',
+    textClass: 'text-slate-700 dark:text-slate-300',
+    softBgClass: 'bg-slate-100 dark:bg-slate-800',
+    barClass: 'bg-slate-500 dark:bg-slate-400',
   },
 };
 

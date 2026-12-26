@@ -28,8 +28,11 @@ import {
 import {
   loadExpenses,
   loadMonthlyBudget,
+  loadThemePreference,
   saveExpenses,
   saveMonthlyBudget,
+  saveThemePreference,
+  ThemePreference,
 } from './utils/storage';
 
 interface DeletedState {
@@ -40,6 +43,7 @@ interface DeletedState {
 export default function App() {
   const [expenses, setExpenses] = useState<Expense[]>(loadExpenses);
   const [monthlyBudget, setMonthlyBudget] = useState<number>(loadMonthlyBudget);
+  const [theme, setTheme] = useState<ThemePreference>(loadThemePreference);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<
@@ -63,6 +67,13 @@ export default function App() {
   useEffect(() => {
     saveMonthlyBudget(monthlyBudget);
   }, [monthlyBudget]);
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = theme;
+    saveThemePreference(theme);
+  }, [theme]);
 
   useEffect(() => {
     return () => {
@@ -163,6 +174,10 @@ export default function App() {
     setMonthlyBudget(nextBudget);
   }
 
+  function handleToggleTheme() {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  }
+
   function handleConfirmReset() {
     setExpenses(createSampleExpenses());
     setSearchQuery('');
@@ -192,8 +207,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <Header onAddExpenseClick={handleFocusAddExpense} />
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      <Header
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        onAddExpenseClick={handleFocusAddExpense}
+      />
 
       <main
         id="overview"
@@ -201,14 +220,14 @@ export default function App() {
       >
         <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               Personal spending overview
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               All expenses and your monthly budget stay private in this browser.
             </p>
           </div>
-          <p className="text-xs font-medium text-slate-500">{monthLabel}</p>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">{monthLabel}</p>
         </div>
 
         <div className="space-y-6">
@@ -257,9 +276,9 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-200/80 bg-white mt-12">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <p className="font-medium text-slate-700">Expensify</p>
+      <footer className="border-t border-slate-200/80 bg-white mt-12 dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <p className="font-medium text-slate-700 dark:text-slate-200">Expensify</p>
           <p>
             Stored locally in your browser. No account or external servers required.
           </p>
