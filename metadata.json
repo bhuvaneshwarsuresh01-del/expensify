@@ -1,0 +1,6 @@
+{
+  "name": "Expensify",
+  "description": "A private, beginner-friendly personal expense dashboard with monthly budget management and browser-local storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
