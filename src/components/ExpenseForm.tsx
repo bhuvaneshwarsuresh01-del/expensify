@@ -76,16 +76,16 @@ export function ExpenseForm({
     <section
       id="add-expense"
       aria-labelledby="add-expense-heading"
-      className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-6"
+      className="scroll-mt-24 rounded-2xl border border-slate-200/80 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-5">
         <h2
           id="add-expense-heading"
-          className="text-base font-semibold text-slate-900"
+          className="text-base font-semibold text-slate-900 dark:text-slate-100"
         >
           Add expense
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Log a purchase and summaries update immediately.
         </p>
       </div>
@@ -94,7 +94,7 @@ export function ExpenseForm({
         <div>
           <label
             htmlFor="expense-description"
-            className="block text-xs font-medium text-slate-700"
+            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
           >
             Description
           </label>
@@ -116,17 +116,17 @@ export function ExpenseForm({
             aria-describedby={
               errors.description ? 'expense-description-error' : undefined
             }
-            className={`mt-1.5 h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+            className={`mt-1.5 h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus-visible:ring-offset-slate-900 ${
               errors.description
                 ? 'border-rose-400 focus-visible:ring-rose-500'
-                : 'border-slate-300 hover:border-slate-400'
+                : 'border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600'
             }`}
           />
           {errors.description && (
             <p
               id="expense-description-error"
               role="alert"
-              className="mt-1.5 text-xs font-medium text-rose-700"
+              className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
             >
               {errors.description}
             </p>
@@ -137,13 +137,13 @@ export function ExpenseForm({
           <div>
             <label
               htmlFor="expense-amount"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-slate-700 dark:text-slate-300"
             >
               Amount (USD)
             </label>
             <div className="relative mt-1.5">
               <span
-                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 font-mono text-sm text-slate-400"
+                className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 font-mono text-sm text-slate-400 dark:text-slate-500"
                 aria-hidden="true"
               >
                 $
@@ -165,10 +165,10 @@ export function ExpenseForm({
                 aria-describedby={
                   errors.amount ? 'expense-amount-error' : undefined
                 }
-                className={`h-10 w-full rounded-lg border bg-white pl-7 pr-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+                className={`h-10 w-full rounded-lg border bg-white pl-7 pr-3 font-mono text-sm text-slate-900 placeholder:text-slate-400 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus-visible:ring-offset-slate-900 ${
                   errors.amount
                     ? 'border-rose-400 focus-visible:ring-rose-500'
-                    : 'border-slate-300 hover:border-slate-400'
+                    : 'border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600'
                 }`}
               />
             </div>
@@ -176,7 +176,7 @@ export function ExpenseForm({
               <p
                 id="expense-amount-error"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-rose-700"
+                className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
               >
                 {errors.amount}
               </p>
@@ -186,7 +186,7 @@ export function ExpenseForm({
           <div>
             <label
               htmlFor="expense-date"
-              className="block text-xs font-medium text-slate-700"
+              className="block text-xs font-medium text-slate-700 dark:text-slate-300"
             >
               Date
             </label>
@@ -203,17 +203,17 @@ export function ExpenseForm({
               }}
               aria-invalid={errors.date ? 'true' : 'false'}
               aria-describedby={errors.date ? 'expense-date-error' : undefined}
-              className={`mt-1.5 h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 ${
+              className={`mt-1.5 h-10 w-full rounded-lg border bg-white px-3 text-sm text-slate-900 tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:bg-slate-950 dark:text-slate-100 dark:focus-visible:ring-offset-slate-900 ${
                 errors.date
                   ? 'border-rose-400 focus-visible:ring-rose-500'
-                  : 'border-slate-300 hover:border-slate-400'
+                  : 'border-slate-300 hover:border-slate-400 dark:border-slate-700 dark:hover:border-slate-600'
               }`}
             />
             {errors.date && (
               <p
                 id="expense-date-error"
                 role="alert"
-                className="mt-1.5 text-xs font-medium text-rose-700"
+                className="mt-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
               >
                 {errors.date}
               </p>
@@ -224,7 +224,7 @@ export function ExpenseForm({
         <div>
           <label
             htmlFor="expense-category"
-            className="block text-xs font-medium text-slate-700"
+            className="block text-xs font-medium text-slate-700 dark:text-slate-300"
           >
             Category
           </label>
@@ -233,7 +233,7 @@ export function ExpenseForm({
             name="category"
             value={category}
             onChange={(e) => setCategory(e.target.value as ExpenseCategory)}
-            className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+            className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 transition-colors hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:hover:border-slate-600 dark:focus-visible:ring-offset-slate-900"
           >
             {EXPENSE_CATEGORIES.map((cat) => (
               <option key={cat} value={cat}>
@@ -254,7 +254,7 @@ export function ExpenseForm({
         {addedBanner && (
           <p
             role="status"
-            className="flex items-center gap-1.5 text-xs font-medium text-indigo-700"
+            className="flex items-center gap-1.5 text-xs font-medium text-indigo-700 dark:text-indigo-300"
           >
             <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{addedBanner}</span>
